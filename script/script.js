@@ -24,7 +24,7 @@ function initTheme() {
         document.documentElement.setAttribute('data-theme', 'dark');
     }
     
-    updateThemeIcon();
+    updateThemeToggle();
 }
 
 function toggleTheme() {
@@ -33,17 +33,19 @@ function toggleTheme() {
     
     document.documentElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
-    updateThemeIcon();
+    updateThemeToggle();
 }
 
-function updateThemeIcon() {
-    const themeIcon = document.querySelector('.theme-icon');
+function updateThemeToggle() {
+    const themeToggle = document.getElementById('theme-toggle');
     const currentTheme = document.documentElement.getAttribute('data-theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const isDark = currentTheme === 'dark' || (!currentTheme && prefersDark);
     
-    if (themeIcon) {
-        themeIcon.textContent = isDark ? '☀' : '☾';
+    if (themeToggle) {
+        themeToggle.querySelector('.theme-label').textContent = isDark ? 'Mode clair' : 'Mode sombre';
+        themeToggle.setAttribute('aria-label', isDark ? 'Activer le thème clair' : 'Activer le thème sombre');
+        themeToggle.setAttribute('aria-pressed', isDark);
     }
 }
 
@@ -121,9 +123,8 @@ function displayAllCards() {
         // Affiche un message quand il n'y a pas d'événements
         container.innerHTML = `
             <div class="empty-state">
-                <div class="empty-state-icon">📅</div>
-                <div class="empty-state-text">Aucun événement pour le moment</div>
-                <div class="empty-state-hint">Cliquez sur le bouton + pour ajouter votre premier événement</div>
+                <p class="empty-state-text">Aucun événement.</p>
+                <p class="empty-state-hint">Ajoutez un événement pour le voir apparaître ici.</p>
             </div>
         `;
     } else {
@@ -330,12 +331,13 @@ function createCard({ name, date, hour, note }) {
     card.setAttribute('data-name', name);
     
     card.innerHTML = `
-        <button class="delete-card-btn" title="Supprimer" aria-label="Supprimer">&times;</button>
-        <div class="card-title"><strong>${name}</strong> <span class="arrive-label">arrive dans</span> <span class="countdown-value">${getCountdown(targetDate)}</span></div>
+        <h3 class="card-title">${name}</h3>
+        <div class="card-countdown"><span class="arrive-label">Dans</span><span class="countdown-value">${getCountdown(targetDate)}</span></div>
         <div class="card-details">
             <div class="card-date">${formatDateTime(date, hour)}</div>
             ${note ? `<div class="card-note">${note}</div>` : ''}
         </div>
+        <button class="delete-card-btn" type="button" aria-label="Supprimer ${name}">Supprimer</button>
     `;
     
     // Gestion suppression

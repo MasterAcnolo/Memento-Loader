@@ -7,13 +7,13 @@
 - Add events with name, date, time, and optional note
 - Display remaining time for each event
 - Local saving of events (localStorage)
-- Modern and responsive interface
+- Minimalist, responsive interface with light and dark themes
 
 ## Installation
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/Memento-Loader.git
+   git clone https://github.com/MasterAcnolo/Memento-Loader.git
    cd Memento-Loader
    ```
 
@@ -34,7 +34,7 @@
 
 ## Usage
 
-- Click the `+` button to add a new event.
+- Select **Ajouter un événement** to add an event.
 - Fill in the form (name, date, time, optional note) and submit.
 - Events will be displayed with the remaining time.
 - Data is automatically saved in your browser.
@@ -46,14 +46,13 @@ Memento-Loader/
 │
 ├── index.html                # Main HTML file
 ├── script/
-│   ├── script.js             # Core logic (events, storage, countdown, theme)
-│   └── aos-init.js           # AOS animations initialization
+│   └── script.js             # Core logic (events, storage, countdown, theme)
 ├── styles/
 │   ├── styles.css            # Global styles & theme support
 │   ├── variables.css         # CSS custom properties (light/dark)
 │   ├── components/
-│   │   ├── button.css        # Floating add button & theme toggle
-│   │   └── card.css          # Event cards with visual states
+│   │   ├── button.css        # Add action & theme toggle
+│   │   └── card.css          # Event rows with visual states
 │   └── layout/
 │       ├── header.css        # Page header
 │       ├── main.css          # Main container
@@ -66,8 +65,7 @@ Memento-Loader/
 
 ## External Dependencies
 
-- [AOS (Animate On Scroll)](https://michalsnik.github.io/aos/) for animations
-- [Google Fonts - Inter](https://fonts.google.com/specimen/Inter)
+The application has no external runtime dependencies.
 
 ## Credits
 

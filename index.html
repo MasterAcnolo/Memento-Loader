@@ -1,40 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memento Loader</title>
+    <meta name="description" content="Gardez une longueur d’avance sur les moments qui comptent.">
+    <title>Memento — vos moments à venir</title>
 
     <link rel="stylesheet" href="styles/styles.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
 </head>
 <body>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Changer de thème">
-        <span class="theme-icon">☾</span>
-    </button>
-    
-    <header data-aos="fade-down">
-        <h1>Memento Loader</h1>
-        <p>Remember What's Coming Next</p>
+    <header>
+        <div class="header-inner">
+            <h1>Memento Loader</h1>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le thème sombre">
+                <span class="theme-label">Mode sombre</span>
+            </button>
+        </div>
     </header>
 
     <main>
-
-        <section class="display-container" id="display-container" data-aos="fade-up">
-            
+        <section class="events-section" aria-labelledby="events-title">
+            <div class="section-heading">
+                <h2 id="events-title">À venir</h2>
+                <button class="add" type="button">Ajouter un événement</button>
+            </div>
+            <div class="display-container" id="display-container" aria-label="Événements à venir"></div>
         </section>
 
-        <button class="add"><img src="assets/icon/add.png"></button>
-        
-        <form class="popover-form" id="menu-container" data-aos="zoom-in">
+        <form class="popover-form" id="menu-container" role="dialog" aria-modal="true" aria-labelledby="form-title">
+            <h2 id="form-title">Nouvel événement</h2>
 
-            <label for="nom-input">Nom <span class="required-asterisk" style="color:#e53935;font-weight:bold;">*</span></label>
+            <label for="nom-input">Nom <span class="required-asterisk">*</span></label>
             <input type="text" id="nom-input" name="nom" required>
 
-            <label for="date-input">Date <span class="required-asterisk" style="color:#e53935;font-weight:bold;">*</span></label>
+            <label for="date-input">Date <span class="required-asterisk">*</span></label>
             <input type="date" id="date-input" name="date" required>
 
-            <label for="time-input">Heure <span class="required-asterisk" style="color:#e53935;font-weight:bold;">*</span></label>
+            <label for="time-input">Heure <span class="required-asterisk">*</span></label>
             <input type="time" id="time-input" name="time" required>
 
             <label for="note-input">Note</label>
@@ -46,15 +48,13 @@
             </div>
         </form>
 
-        <div id="backdrop" class="backdrop" style="display:none;"></div>
+        <div id="backdrop" class="backdrop"></div>
     </main>
 
     <footer>
-        <p>Memento Loader © 2026</p>
+        <p>© 2026 Memento Loader</p>
     </footer>
     
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script src="script/aos-init.js"></script>
     <script src="script/script.js"></script>
 </body>
 </html>

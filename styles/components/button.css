@@ -1,105 +1,29 @@
-@keyframes fadeInButton {
-    from {
-        opacity: 0;
-        transform: scale(0.8);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
 .add {
-    background: var(--button-bg);
+    padding: 0 0 0.2rem;
+    background: transparent;
     border: none;
-    border-radius: 50%;
-    width: 72px;
-    height: 72px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    box-shadow: 0 4px 20px var(--card-shadow), 0 0 0 1px rgba(255, 255, 255, 0.1);
-    animation: fadeInButton 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-bottom: 1px solid var(--muted-text);
+    color: var(--default-text-color);
+    font: inherit;
+    font-size: 0.85rem;
     cursor: pointer;
-    z-index: 100;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    user-select: none;
-}
-
-.add img {
-    margin: 0;
-    padding: 0;
-    transition: transform 0.3s ease;
-    width: 50px;
-    filter: invert();
+    white-space: nowrap;
 }
 
 .add:hover {
-    transform: scale(1.1);
-    box-shadow: 0 8px 30px var(--card-shadow), 0 0 0 2px var(--accent-color);
-    background: var(--button-hover);
+    border-color: var(--default-text-color);
 }
 
-.add:active, .add:focus {
-    transform: scale(0.95);
-}
-
-/* Theme Toggle Button */
 .theme-toggle {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: var(--button-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 0.45rem 0;
+    background: transparent;
+    border: none;
+    color: var(--muted-text);
+    font: inherit;
+    font-size: 0.8rem;
     cursor: pointer;
-    z-index: 100;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 2px 10px var(--card-shadow);
-    transition: all 0.3s ease;
-    font-size: 1.3em;
 }
 
 .theme-toggle:hover {
-    transform: scale(1.1) rotate(20deg);
-    box-shadow: 0 4px 15px var(--card-shadow);
-}
-
-.theme-toggle:active {
-    transform: scale(0.95);
-}
-
-@media (max-width: 768px) {
-    .add {
-        width: 64px;
-        height: 64px;
-        bottom: 20px;
-        right: 20px;
-    }
-    
-    .add p {
-        font-size: 2.5em;
-    }
-    
-    .theme-toggle {
-        width: 44px;
-        height: 44px;
-        top: 15px;
-        right: 15px;
-        font-size: 1.2em;
-    }
+    color: var(--default-text-color);
 }
